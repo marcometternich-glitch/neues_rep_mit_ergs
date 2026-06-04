@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>b.sure für Museen — Konzept Historisches Museum Frankfurt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+ :root {
+ --stone: #1a1612;
+ --sand: #f5f0e8;
+ --gold: #c9a84c;
+ --gold-light: #e8d48a;
+ --rust: #8b3a2a;
+ --ink: #2c2520;
+ --mist: #e8e2d9;
+ --accent: #c9a84c;
+ }
+
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ body {
+ font-family: 'DM Sans', sans-serif;
+ background: var(--sand);
+ color: var(--ink);
+ overflow-x: hidden;
+ }
+
+ /* --- HERO --- */
+ .hero {
+ min-height: 100vh;
+ background: var(--stone);
+ display: grid;
+ grid-template-rows: auto 1fr auto;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .hero::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: 
+ radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+ repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px);
+ pointer-events: none;
+ }
+
+ .hero-badge {
+ padding: 2rem 3rem;
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ animation: fadeDown 0.8s ease both;
+ }
+
+ .badge-dot {
+ width: 8px; height: 8px;
+ border-radius: 50%;
+ background: var(--gold);
+ }
+
+ .badge-text {
+ font-size: 0.75rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--gold);
+ font-weight: 500;
+ }
+
+ .hero-center {
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+ align-items: flex-start;
+ padding: 2rem 3rem 2rem 3rem;
+ max-width: 900px;
+ }
+
+ .hero-eyebrow {
+ font-size: 0.8rem;
+ letter-spacing: 0.25em;
+ text-transform: uppercase;
+ color: rgba(201,168,76,0.7);
+ margin-bottom: 1.5rem;
+ animation: fadeUp 0.8s 0.1s ease both;
+ }
+
+ .hero-title {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(3rem, 7vw, 6rem);
+ line-height: 1.05;
+ color: var(--sand);
+ margin-bottom: 1rem;
+ animation: fadeUp 0.8s 0.2s ease both;
+ }
+
+ .hero-title em {
+ font-style: italic;
+ color: var(--gold);
+ }
+
+ .hero-subtitle {
+ font-size: 1.15rem;
+ color: rgba(245,240,232,0.55);
+ max-width: 520px;
+ line-height: 1.7;
+ margin-bottom: 3rem;
+ font-weight: 300;
+ animation: fadeUp 0.8s 0.3s ease both;
+ }
+
+ .hero-cta {
+ display: flex;
+ gap: 1rem;
+ flex-wrap: wrap;
+ animation: fadeUp 0.8s 0.4s ease both;
+ }
+
+ .btn-primary {
+ background: var(--gold);
+ color: var(--stone);
+ padding: 0.85rem 2.2rem;
+ border: none;
+ font-family: 'DM Sans', sans-serif;
+ font-size: 0.85rem;
+ font-weight: 500;
+ letter-spacing: 0.05em;
+ cursor: pointer;
+ text-decoration: none;
+ display: inline-block;
+ transition: all 0.2s;
+ }
+
+ .btn-primary:hover { background: var(--gold-light); }
+
+ .btn-ghost {
+ background: transparent;
+ color: var(--sand);
+ padding: 0.85rem 2.2rem;
+ border: 1px solid rgba(245,240,232,0.25);
+ font-family: 'DM Sans', sans-serif;
+ font-size: 0.85rem;
+ font-weight: 400;
+ letter-spacing: 0.05em;
+ cursor: pointer;
+ text-decoration: none;
+ display: inline-block;
+ transition: all 0.2s;
+ }
+
+ .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+ .hero-bottom {
+ padding: 2rem 3rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ border-top: 1px solid rgba(245,240,232,0.08);
+ animation: fadeUp 0.8s 0.5s ease both;
+ }
+
+ .hero-stat {
+ text-align: center;
+ }
+
+ .hero-stat-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 2rem;
+ color: var(--gold);
+ }
+
+ .hero-stat-label {
+ font-size: 0.72rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ color: rgba(245,240,232,0.4);
+ margin-top: 0.2rem;
+ }
+
+ /* --- SECTION SHARED --- */
+ section {
+ padding: 6rem 3rem;
+ max-width: 1200px;
+ margin: 0 auto;
+ }
+
+ .section-tag {
+ font-size: 0.72rem;
+ letter-spacing: 0.25em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 1rem;
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
+ }
+
+ .section-tag::before {
+ content: '';
+ width: 24px;
+ height: 1px;
+ background: var(--gold);
+ }
+
+ .section-title {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(2rem, 4vw, 3.2rem);
+ line-height: 1.15;
+ color: var(--stone);
+ margin-bottom: 1.5rem;
+ }
+
+ .section-title em {
+ font-style: italic;
+ color: var(--rust);
+ }
+
+ .section-body {
+ font-size: 1.05rem;
+ line-height: 1.8;
+ color: #4a4440;
+ max-width: 640px;
+ font-weight: 300;
+ }
+
+ /* --- DIVIDER --- */
+ .divider {
+ width: 100%;
+ height: 1px;
+ background: linear-gradient(90deg, transparent, var(--gold), transparent);
+ opacity: 0.3;
+ }
+
+ /* --- PROBLEM SECTION --- */
+ .problem-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 0;
+ margin-top: 4rem;
+ border: 1px solid rgba(201,168,76,0.2);
+ }
+
+ .problem-card {
+ padding: 2.5rem;
+ border-right: 1px solid rgba(201,168,76,0.2);
+ border-bottom: 1px solid rgba(201,168,76,0.2);
+ position: relative;
+ transition: background 0.3s;
+ }
+
+ .problem-card:nth-child(even) { border-right: none; }
+ .problem-card:nth-child(3), .problem-card:nth-child(4) { border-bottom: none; }
+
+ .problem-card:hover { background: rgba(201,168,76,0.04); }
+
+ .problem-number {
+ font-family: 'Playfair Display', serif;
+ font-size: 3.5rem;
+ color: rgba(201,168,76,0.15);
+ position: absolute;
+ top: 1rem;
+ right: 1.5rem;
+ line-height: 1;
+ }
+
+ .problem-icon {
+ font-size: 1.5rem;
+ margin-bottom: 1rem;
+ }
+
+ .problem-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.2rem;
+ color: var(--stone);
+ margin-bottom: 0.75rem;
+ }
+
+ .problem-text {
+ font-size: 0.9rem;
+ color: #5a5450;
+ line-height: 1.7;
+ font-weight: 300;
+ }
+
+ /* --- SOLUTION SECTION --- */
+ .solution-bg {
+ background: var(--stone);
+ margin: 0;
+ max-width: none;
+ padding: 6rem 3rem;
+ }
+
+ .solution-inner {
+ max-width: 1200px;
+ margin: 0 auto;
+ }
+
+ .solution-bg .section-title { color: var(--sand); }
+ .solution-bg .section-body { color: rgba(245,240,232,0.6); }
+
+ .flow-steps {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 0;
+ margin-top: 4rem;
+ position: relative;
+ }
+
+ .flow-steps::before {
+ content: '';
+ position: absolute;
+ top: 2rem;
+ left: calc(12.5% + 1rem);
+ right: calc(12.5% + 1rem);
+ height: 1px;
+ background: linear-gradient(90deg, var(--gold), rgba(201,168,76,0.2));
+ }
+
+ .flow-step {
+ padding: 0 1.5rem;
+ text-align: center;
+ }
+
+ .flow-step-num {
+ width: 4rem;
+ height: 4rem;
+ border-radius: 50%;
+ border: 1px solid rgba(201,168,76,0.4);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-family: 'Playfair Display', serif;
+ font-size: 1.3rem;
+ color: var(--gold);
+ margin: 0 auto 1.5rem;
+ background: var(--stone);
+ position: relative;
+ z-index: 1;
+ }
+
+ .flow-step-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.05rem;
+ color: var(--sand);
+ margin-bottom: 0.75rem;
+ }
+
+ .flow-step-text {
+ font-size: 0.82rem;
+ color: rgba(245,240,232,0.45);
+ line-height: 1.7;
+ }
+
+ /* --- KPI SECTION --- */
+ .kpi-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 1.5rem;
+ margin-top: 3.5rem;
+ }
+
+ .kpi-card {
+ padding: 2rem;
+ border: 1px solid rgba(201,168,76,0.2);
+ background: white;
+ transition: all 0.3s;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .kpi-card::after {
+ content: '';
+ position: absolute;
+ bottom: 0; left: 0; right: 0;
+ height: 2px;
+ background: var(--gold);
+ transform: scaleX(0);
+ transition: transform 0.3s;
+ transform-origin: left;
+ }
+
+ .kpi-card:hover::after { transform: scaleX(1); }
+ .kpi-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.07); }
+
+ .kpi-icon {
+ width: 2.5rem;
+ height: 2.5rem;
+ background: rgba(201,168,76,0.1);
+ border-radius: 4px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.1rem;
+ margin-bottom: 1.2rem;
+ }
+
+ .kpi-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.05rem;
+ color: var(--stone);
+ margin-bottom: 0.5rem;
+ }
+
+ .kpi-text {
+ font-size: 0.85rem;
+ color: #6a6460;
+ line-height: 1.65;
+ font-weight: 300;
+ }
+
+ .kpi-examples {
+ margin-top: 0.75rem;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.4rem;
+ }
+
+ .kpi-tag {
+ font-size: 0.7rem;
+ background: rgba(201,168,76,0.12);
+ color: #7a6030;
+ padding: 0.2rem 0.6rem;
+ letter-spacing: 0.05em;
+ }
+
+ /* --- DIFFERENZ SECTION --- */
+ .diff-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 3rem;
+ margin-top: 4rem;
+ align-items: start;
+ }
+
+ .diff-col-label {
+ font-size: 0.72rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ padding-bottom: 1rem;
+ margin-bottom: 1.5rem;
+ }
+
+ .diff-col-label.bad { color: #999; border-bottom: 1px solid #ddd; }
+ .diff-col-label.good { color: var(--gold); border-bottom: 1px solid rgba(201,168,76,0.3); }
+
+ .diff-item {
+ display: flex;
+ gap: 1rem;
+ margin-bottom: 1.2rem;
+ align-items: flex-start;
+ }
+
+ .diff-dot {
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
+ margin-top: 0.45rem;
+ flex-shrink: 0;
+ }
+
+ .diff-dot.bad { background: #ccc; }
+ .diff-dot.good { background: var(--gold); }
+
+ .diff-text { font-size: 0.9rem; line-height: 1.6; color: #4a4440; font-weight: 300; }
+ .diff-text.bad { color: #999; }
+
+ /* --- PACKAGES --- */
+ .pkg-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 1.5rem;
+ margin-top: 3.5rem;
+ }
+
+ .pkg-card {
+ border: 1px solid rgba(201,168,76,0.2);
+ overflow: hidden;
+ }
+
+ .pkg-card.featured {
+ border-color: var(--gold);
+ position: relative;
+ }
+
+ .pkg-head {
+ padding: 1.75rem;
+ background: rgba(201,168,76,0.06);
+ border-bottom: 1px solid rgba(201,168,76,0.15);
+ }
+
+ .pkg-card.featured .pkg-head {
+ background: var(--stone);
+ }
+
+ .pkg-badge {
+ font-size: 0.65rem;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: var(--gold);
+ margin-bottom: 0.5rem;
+ }
+
+ .pkg-name {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.5rem;
+ color: var(--stone);
+ }
+
+ .pkg-card.featured .pkg-name { color: var(--sand); }
+
+ .pkg-body {
+ padding: 1.75rem;
+ }
+
+ .pkg-item {
+ display: flex;
+ gap: 0.75rem;
+ margin-bottom: 0.9rem;
+ font-size: 0.85rem;
+ color: #4a4440;
+ font-weight: 300;
+ line-height: 1.5;
+ }
+
+ .pkg-check { color: var(--gold); font-size: 0.9rem; flex-shrink: 0; }
+
+ /* --- GDPR BANNER --- */
+ .gdpr-banner {
+ background: rgba(201,168,76,0.08);
+ border: 1px solid rgba(201,168,76,0.25);
+ padding: 2rem 2.5rem;
+ display: flex;
+ gap: 2rem;
+ align-items: center;
+ margin-top: 4rem;
+ }
+
+ .gdpr-icon { font-size: 2rem; flex-shrink: 0; }
+
+ .gdpr-title {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.1rem;
+ color: var(--stone);
+ margin-bottom: 0.4rem;
+ }
+
+ .gdpr-text { font-size: 0.88rem; color: #5a5450; line-height: 1.6; font-weight: 300; }
+
+ /* --- CTA SECTION --- */
+ .cta-section {
+ background: linear-gradient(135deg, var(--stone), #2a2018);
+ padding: 7rem 3rem;
+ text-align: center;
+ max-width: none;
+ margin: 0;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .cta-section::before {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+ }
+
+ .cta-section * { position: relative; }
+
+ .cta-title {
+ font-family: 'Playfair Display', serif;
+ font-size: clamp(2.5rem, 5vw, 4rem);
+ color: var(--sand);
+ margin-bottom: 1.5rem;
+ }
+
+ .cta-title em { color: var(--gold); font-style: italic; }
+
+ .cta-text {
+ font-size: 1.05rem;
+ color: rgba(245,240,232,0.55);
+ max-width: 500px;
+ margin: 0 auto 3rem;
+ font-weight: 300;
+ line-height: 1.7;
+ }
+
+ .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+ /* --- FOOTER --- */
+ footer {
+ background: #0e0c0a;
+ padding: 3rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 1rem;
+ }
+
+ .footer-logo {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.1rem;
+ color: var(--gold);
+ }
+
+ .footer-text {
+ font-size: 0.78rem;
+ color: rgba(245,240,232,0.3);
+ letter-spacing: 0.05em;
+ }
+
+ /* --- ANIMATIONS --- */
+ @keyframes fadeUp {
+ from { opacity: 0; transform: translateY(20px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ @keyframes fadeDown {
+ from { opacity: 0; transform: translateY(-10px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ .reveal {
+ opacity: 0;
+ transform: translateY(28px);
+ transition: opacity 0.7s ease, transform 0.7s ease;
+ }
+
+ .reveal.visible {
+ opacity: 1;
+ transform: translateY(0);
+ }
+
+ /* --- QUOTE BLOCK --- */
+ .quote-block {
+ border-left: 3px solid var(--gold);
+ padding: 1.5rem 2rem;
+ background: rgba(201,168,76,0.04);
+ margin: 2.5rem 0;
+ }
+
+ .quote-text {
+ font-family: 'Playfair Display', serif;
+ font-size: 1.2rem;
+ font-style: italic;
+ color: var(--stone);
+ line-height: 1.6;
+ margin-bottom: 0.75rem;
+ }
+
+ .quote-source {
+ font-size: 0.8rem;
+ color: var(--gold);
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ }
+
+ /* Responsive */
+ @media (max-width: 768px) {
+ section { padding: 4rem 1.5rem; }
+ .problem-grid { grid-template-columns: 1fr; }
+ .kpi-grid { grid-template-columns: 1fr; }
+ .diff-grid { grid-template-columns: 1fr; }
+ .pkg-grid { grid-template-columns: 1fr; }
+ .flow-steps { grid-template-columns: 1fr 1fr; }
+ .hero-bottom { flex-wrap: wrap; gap: 1.5rem; }
+ .flow-steps::before { display: none; }
+ }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div style="min-height: 100vh; background: var(--stone); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+ <div style="position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.03) 80px), repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.03) 80px); pointer-events: none;"></div>
+ <div style="position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;"></div>
+ <div style="position: relative; text-align: center; padding: 3rem;">
+ <div style="width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.5)); margin: 0 auto 3rem;"></div>
+ <p style="font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(201,168,76,0.5); margin-bottom: 2.5rem; font-family: 'DM Sans', sans-serif;">Konzeptpapier · Juni 2026</p>
+ <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5rem); color: #c9a84c; line-height: 1.15; letter-spacing: 0.02em; margin-bottom: 0;">b.sure</h1>
+ <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; margin: 1.2rem 0;">
+ <div style="height: 1px; width: 60px; background: rgba(201,168,76,0.35);"></div>
+ <span style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: rgba(201,168,76,0.6); letter-spacing: 0.1em;">×</span>
+ <div style="height: 1px; width: 60px; background: rgba(201,168,76,0.35);"></div>
+ </div>
+ <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 2.2rem); color: #c9a84c; font-weight: 400; font-style: italic; line-height: 1.3;">Historisches Museum<br>Frankfurt</h2>
+ <div style="width: 1px; height: 80px; background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent); margin: 3rem auto 0;"></div>
+ </div>
+</div>
+
+<!-- HERO -->
+<div class="hero" style="position:relative; background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjgwIDUyMCIgd2lkdGg9IjEyODAiIGhlaWdodD0iNTIwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxYTE2MTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmEyMDE4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnbG93IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNjOWE4NGMiIHN0b3Atb3BhY2l0eT0iMC4xMiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNjOWE4NGMiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JvdW5kIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyYTIwMTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWExNjEyIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iYmx1ciI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPCEtLSBTa3kgYmFja2dyb3VuZCAtLT4KICA8cmVjdCB3aWR0aD0iMTI4MCIgaGVpZ2h0PSI1MjAiIGZpbGw9InVybCgjc2t5KSIvPgoKICA8IS0tIEF0bW9zcGhlcmljIGdsb3cgLS0+CiAgPGVsbGlwc2UgY3g9IjY0MCIgY3k9IjI2MCIgcng9IjUwMCIgcnk9IjIwMCIgZmlsbD0idXJsKCNnbG93KSIvPgoKICA8IS0tIFN0YXJzIC0tPgogIDxjaXJjbGUgY3g9IjEyMCIgY3k9IjYwIiByPSIxIiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIzNDAiIGN5PSIzMCIgcj0iMS41IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjMiLz4KICA8Y2lyY2xlIGN4PSI1ODAiIGN5PSI1MCIgcj0iMSIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iODAwIiBjeT0iMjUiIHI9IjEiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMyIvPgogIDxjaXJjbGUgY3g9IjEwNTAiIGN5PSI0NSIgcj0iMS41IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIxMTgwIiBjeT0iNzAiIHI9IjEiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMzUiLz4KICA8Y2lyY2xlIGN4PSIyMjAiIGN5PSI5NSIgcj0iMSIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4yNSIvPgogIDxjaXJjbGUgY3g9Ijk2MCIgY3k9IjgwIiByPSIxIiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjMiLz4KCiAgPCEtLSBHcm91bmQgLS0+CiAgPHJlY3QgeD0iMCIgeT0iNDIwIiB3aWR0aD0iMTI4MCIgaGVpZ2h0PSIxMDAiIGZpbGw9InVybCgjZ3JvdW5kKSIvPgoKICA8IS0tIFdhdGVyIHJlZmxlY3Rpb24gc3RyaXAgLS0+CiAgPHJlY3QgeD0iMCIgeT0iNDE1IiB3aWR0aD0iMTI4MCIgaGVpZ2h0PSI4IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjA2Ii8+CgogIDwhLS0gPT09PT09IE1VU0VVTSBTSUxIT1VFVFRFID09PT09PSAtLT4KICA8IS0tIEZhciBiYWNrZ3JvdW5kIGJ1aWxkaW5ncyAodmVyeSBkaW0pIC0tPgogIDxyZWN0IHg9IjUwIiB5PSIyODAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxNDAiIGZpbGw9IiMxZTFhMTUiIG9wYWNpdHk9IjAuOCIvPgogIDxyZWN0IHg9IjExNTAiIHk9IjMwMCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjEyMCIgZmlsbD0iIzFlMWExNSIgb3BhY2l0eT0iMC44Ii8+CgogIDwhLS0gU2FhbGhvZiAvIFN0YXVmZXJiYXUgKGxlZnQsIG9sZGVyIG1lZGlldmFsIHRvd2VyKSAtLT4KICA8IS0tIE1lZGlldmFsIHRvd2VyIC0tPgogIDxyZWN0IHg9IjE0MCIgeT0iMjAwIiB3aWR0aD0iNzUiIGhlaWdodD0iMjIwIiBmaWxsPSIjMmEyMzE4Ii8+CiAgPCEtLSBDcmVuZWxsYXRpb25zIC0tPgogIDxyZWN0IHg9IjE0MCIgeT0iMTkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTgiIGZpbGw9IiMyYTIzMTgiLz4KICA8cmVjdCB4PSIxNTgiIHk9IjE5MCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE4IiBmaWxsPSIjMmEyMzE4Ii8+CiAgPHJlY3QgeD0iMTc2IiB5PSIxOTAiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxOCIgZmlsbD0iIzJhMjMxOCIvPgogIDxyZWN0IHg9IjE5NCIgeT0iMTkwIiB3aWR0aD0iMTIiIGhlaWdodD0iMTgiIGZpbGw9IiMyYTIzMTgiLz4KICA8IS0tIFRvd2VyIHdpbmRvd3MgKGdsb3dpbmcgZ29sZCkgLS0+CiAgPHJlY3QgeD0iMTYzIiB5PSIyMzAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIyOCIgcng9IjkiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuNSIvPgogIDxyZWN0IHg9IjE2MyIgeT0iMjc1IiB3aWR0aD0iMTgiIGhlaWdodD0iMjgiIHJ4PSI5IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjM1Ii8+CiAgPHJlY3QgeD0iMTYzIiB5PSIzMjAiIHdpZHRoPSIxOCIgaGVpZ2h0PSIyOCIgcng9IjkiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMjUiLz4KCiAgPCEtLSBSZW50ZW50dXJtIChyb3VuZCB0b3dlcikgLS0+CiAgPGVsbGlwc2UgY3g9IjI1NSIgY3k9IjI2MCIgcng9IjM4IiByeT0iMzgiIGZpbGw9IiMyNTIwMTgiLz4KICA8cmVjdCB4PSIyMTciIHk9IjI2MCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjE2MiIgZmlsbD0iIzI1MjAxOCIvPgogIDwhLS0gQ29uaWNhbCByb29mIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMjE3LDI2MiAyNTUsMTYwIDI5MywyNjIiIGZpbGw9IiMxZTFhMTUiLz4KICA8IS0tIFRvd2VyIHdpbmRvdyAtLT4KICA8cmVjdCB4PSIyNDIiIHk9IjI5MCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjM2IiByeD0iMTMiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuNCIvPgoKICA8IS0tIEJlcm51c2JhdSAoYmFyb3F1ZSwgY2VudGVyLWxlZnQpIC0tPgogIDxyZWN0IHg9IjMwMCIgeT0iMjIwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzMWYxOCIvPgogIDwhLS0gQmFyb3F1ZSByb29mIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMzAwLDIyMCAzODAsMTUwIDQ2MCwyMjAiIGZpbGw9IiMxYzE4MTIiLz4KICA8IS0tIERvcm1lciB3aW5kb3dzIGluIHJvb2YgLS0+CiAgPHJlY3QgeD0iMzQ1IiB5PSIxNzUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIyNSIgcng9IjQiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMyIvPgogIDxyZWN0IHg9IjQwNSIgeT0iMTc1IiB3aWR0aD0iMjAiIGhlaWdodD0iMjUiIHJ4PSI0IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjMiLz4KICA8IS0tIFdpbmRvd3MgLS0+CiAgPHJlY3QgeD0iMzE1IiB5PSIyNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMzUiLz4KICA8cmVjdCB4PSIzNTAiIHk9IjI1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4zIi8+CiAgPHJlY3QgeD0iMzg1IiB5PSIyNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMzUiLz4KICA8cmVjdCB4PSI0MjAiIHk9IjI1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4zIi8+CiAgPHJlY3QgeD0iMzE1IiB5PSIzMDAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIzMiIgcng9IjQiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMjUiLz4KICA8cmVjdCB4PSIzODUiIHk9IjMwMCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4yNSIvPgoKICA8IS0tIE1BSU4gTkVXIEJVSUxESU5HIDIwMTcgKGNlbnRlcikg4oCTIG1vZGVybiBhbmd1bGFyIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iNDYwLDQyMCA0NjAsMTY1IDUxMCwxMzAgODIwLDEzMCA4NzAsMTY1IDg3MCw0MjAiIGZpbGw9IiMxZTFiMTUiLz4KICA8IS0tIEhvcml6b250YWwgYmFuZCBkZXRhaWxzIC0tPgogIDxyZWN0IHg9IjQ2MCIgeT0iMjAwIiB3aWR0aD0iNDEwIiBoZWlnaHQ9IjQiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTIiLz4KICA8cmVjdCB4PSI0NjAiIHk9IjI4MCIgd2lkdGg9IjQxMCIgaGVpZ2h0PSI0IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjEwIi8+CiAgPHJlY3QgeD0iNDYwIiB5PSIzNjAiIHdpZHRoPSI0MTAiIGhlaWdodD0iNCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4wOCIvPgogIDwhLS0gTGFyZ2UgbW9kZXJuIHdpbmRvd3MgZ3JpZCAtLT4KICA8cmVjdCB4PSI0ODAiIHk9IjE1NSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjU1IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjIyIi8+CiAgPHJlY3QgeD0iNTM1IiB5PSIxNTUiIHdpZHRoPSI0NSIgaGVpZ2h0PSI1NSIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4xOCIvPgogIDxyZWN0IHg9IjU5MCIgeT0iMTU1IiB3aWR0aD0iNDUiIGhlaWdodD0iNTUiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMjUiLz4KICA8cmVjdCB4PSI2NDUiIHk9IjE1NSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjU1IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjE4Ii8+CiAgPHJlY3QgeD0iNzAwIiB5PSIxNTUiIHdpZHRoPSI0NSIgaGVpZ2h0PSI1NSIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4yMiIvPgogIDxyZWN0IHg9Ijc1NSIgeT0iMTU1IiB3aWR0aD0iNDUiIGhlaWdodD0iNTUiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTgiLz4KICA8cmVjdCB4PSI4MTAiIHk9IjE1NSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjU1IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjIwIi8+CiAgPCEtLSBTZWNvbmQgcm93IHdpbmRvd3MgLS0+CiAgPHJlY3QgeD0iNDgwIiB5PSIyMjAiIHdpZHRoPSI0NSIgaGVpZ2h0PSI1MCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4xNCIvPgogIDxyZWN0IHg9IjU5MCIgeT0iMjIwIiB3aWR0aD0iNDUiIGhlaWdodD0iNTAiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTgiLz4KICA8cmVjdCB4PSI3MDAiIHk9IjIyMCIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjUwIiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjE0Ii8+CiAgPHJlY3QgeD0iODEwIiB5PSIyMjAiIHdpZHRoPSI0NSIgaGVpZ2h0PSI1MCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4xNiIvPgogIDwhLS0gRW50cmFuY2UgLS0+CiAgPHJlY3QgeD0iNjEwIiB5PSIzNDAiIHdpZHRoPSIxMTAiIGhlaWdodD0iODIiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMDgiLz4KICA8cmVjdCB4PSI2MjAiIHk9IjM0NSIgd2lkdGg9IjQyIiBoZWlnaHQ9Ijc3IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjE1Ii8+CiAgPHJlY3QgeD0iNjc4IiB5PSIzNDUiIHdpZHRoPSI0MiIgaGVpZ2h0PSI3NyIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4xNSIvPgoKICA8IS0tIFpvbGxnZWLDpHVkZSAobmVvcm9tYW5pc2NoLCByaWdodCBvZiBuZXcgYnVpbGRpbmcpIC0tPgogIDxyZWN0IHg9Ijg3NSIgeT0iMjMwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjE5MCIgZmlsbD0iIzIzMWYxOCIvPgogIDwhLS0gUm91bmRlZCBhcmNoIGRldGFpbHMgLS0+CiAgPHJlY3QgeD0iODc1IiB5PSIyMjAiIHdpZHRoPSIxMzAiIGhlaWdodD0iMTgiIGZpbGw9IiMxZTFhMTUiLz4KICA8ZWxsaXBzZSBjeD0iOTQwIiBjeT0iMjIwIiByeD0iNjUiIHJ5PSIxMiIgZmlsbD0iIzFlMWExNSIvPgogIDwhLS0gV2luZG93cyB3aXRoIGFyY2hlcyAtLT4KICA8cmVjdCB4PSI4OTMiIHk9IjI1NSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMzUiLz4KICA8cmVjdCB4PSI5MjEiIHk9IjI1NSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMyIvPgogIDxyZWN0IHg9Ijk0OSIgeT0iMjU1IiB3aWR0aD0iMjAiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9Ijk3NyIgeT0iMjU1IiB3aWR0aD0iMjAiIGhlaWdodD0iMzAiIHJ4PSIxMCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4zIi8+CiAgPHJlY3QgeD0iODkzIiB5PSIzMDUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjI1Ii8+CiAgPHJlY3QgeD0iOTQ5IiB5PSIzMDUiIHdpZHRoPSIyMCIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjI1Ii8+CgogIDwhLS0gQnVybml0emJhdSAoZmFyIHJpZ2h0KSAtLT4KICA8cmVjdCB4PSIxMDEwIiB5PSIyNDUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMTc1IiBmaWxsPSIjMjUyMDE4Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMDEwLDI0NSAxMDY1LDE4NSAxMTIwLDI0NSIgZmlsbD0iIzFjMTgxMiIvPgogIDxyZWN0IHg9IjEwMjgiIHk9IjI3MCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjI4IiByeD0iNCIgZmlsbD0iI2M5YTg0YyIgb3BhY2l0eT0iMC4zIi8+CiAgPHJlY3QgeD0iMTA2MCIgeT0iMjcwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjI4Ii8+CiAgPHJlY3QgeD0iMTA5MiIgeT0iMjcwIiB3aWR0aD0iMjAiIGhlaWdodD0iMjgiIHJ4PSI0IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjMiLz4KCiAgPCEtLSBHcm91bmQgZmxvb3IgYmFzZSAvIE1haW51ZmVyIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iNDE1IiB3aWR0aD0iMTA4MCIgaGVpZ2h0PSI1IiBmaWxsPSIjYzlhODRjIiBvcGFjaXR5PSIwLjA4Ii8+CgogIDwhLS0gRm9yZWdyb3VuZCBkYXJrIHN0cmlwIC0tPgogIDxyZWN0IHg9IjAiIHk9IjQxOCIgd2lkdGg9IjEyODAiIGhlaWdodD0iMTAyIiBmaWxsPSIjMWExNjEyIi8+CgogIDwhLS0gUmVmbGVjdGlvbiBpbiB3YXRlciAobWlycm9yZWQgbGlnaHRzKSAtLT4KICA8cmVjdCB4PSI1NTAiIHk9IjQyNSIgd2lkdGg9IjMiIGhlaWdodD0iMzUiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTUiLz4KICA8cmVjdCB4PSI2MjAiIHk9IjQyMiIgd2lkdGg9IjMiIGhlaWdodD0iNDUiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTIiLz4KICA8cmVjdCB4PSI3MDAiIHk9IjQyNCIgd2lkdGg9IjMiIGhlaWdodD0iMzgiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTAiLz4KICA8cmVjdCB4PSIzNTAiIHk9IjQyNiIgd2lkdGg9IjIiIGhlaWdodD0iMjgiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMDgiLz4KICA8cmVjdCB4PSI5MDAiIHk9IjQyNSIgd2lkdGg9IjIiIGhlaWdodD0iMzIiIGZpbGw9IiNjOWE4NGMiIG9wYWNpdHk9IjAuMTAiLz4KCiAgPCEtLSBUb3AgZ29sZCBncmFkaWVudCBvdmVybGF5IC0tPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjgwIiBmaWxsPSJ1cmwoI3NreSkiIG9wYWNpdHk9IjAuNiIvPgoKICA8IS0tIEJvdHRvbSB2aWduZXR0ZSAtLT4KICA8cmVjdCB4PSIwIiB5PSIzODAiIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzFhMTYxMiIgb3BhY2l0eT0iMC41NSIvPgo8L3N2Zz4='); background-size: cover; background-position: center 60%;">
+ <!-- Dark overlay for text readability -->
+ <div style="position:absolute; inset:0; background: linear-gradient(to bottom, rgba(26,22,18,0.55) 0%, rgba(26,22,18,0.38) 50%, rgba(26,22,18,0.80) 100%); pointer-events:none; z-index:0;"></div>
+ <!-- All hero children need z-index above overlay -->
+ <style>
+ .hero > *:not(div:first-child) { position: relative; z-index: 1; }
+ .hero .hero-badge, .hero .hero-center, .hero .hero-bottom { position: relative; z-index: 1; }
+ </style>
+ <div class="hero-badge">
+ <div class="badge-dot"></div>
+ <span class="badge-text">b.sure Analytics × Historisches Museum Frankfurt</span>
+ </div>
+
+ <div class="hero-center">
+ <p class="hero-eyebrow">Konzeptpapier · Juni 2026</p>
+ <h1 class="hero-title">Daten, die<br>Geschichte <em>erzählen.</em></h1>
+ <p class="hero-subtitle">Wie b.sure Analytics das Historische Museum Frankfurt in eine datenbasierte Institution der nächsten Generation verwandelt – DSGVO-konform, in Echtzeit, mit echtem Mehrwert für Sponsoren und Besucher.</p>
+ <div class="hero-cta">
+ <a href="#loesung" class="btn-primary">Konzept entdecken</a>
+ <a href="#pakete" class="btn-ghost">Pakete ansehen</a>
+ </div>
+ </div>
+
+ <div class="hero-bottom">
+ <div class="hero-stat">
+ <div class="hero-stat-number">6.000 m²</div>
+ <div class="hero-stat-label">Ausstellungsfläche</div>
+ </div>
+ <div class="hero-stat">
+ <div class="hero-stat-number">800</div>
+ <div class="hero-stat-label">Jahre Stadtgeschichte</div>
+ </div>
+ <div class="hero-stat">
+ <div class="hero-stat-number">8</div>
+ <div class="hero-stat-label">Dauerausstellungen</div>
+ </div>
+ <div class="hero-stat">
+ <div class="hero-stat-number">100%</div>
+ <div class="hero-stat-label">DSGVO-konform</div>
+ </div>
+ </div>
+</div>
+
+
+<!-- CONTEXT PANEL -->
+<div style="background: var(--stone); padding: 6rem 3rem; margin: 0;">
+ <div style="max-width: 1200px; margin: 0 auto;">
+ <p class="section-tag reveal" style="color: rgba(201,168,76,0.8);">Das Historische Museum Frankfurt</p>
+ <h2 class="section-title reveal" style="color: var(--sand);">Konkrete <em style="color: var(--gold);">Anknüpfungspunkte</em></h2>
+ <p class="section-body reveal" style="color: rgba(245,240,232,0.55); margin-bottom: 3.5rem;">Drei strukturelle Realitäten des HMF machen den Einsatz von b.sure nicht nur sinnvoll – sondern taktisch klug und strategisch notwendig.</p>
+
+ <div class="reveal" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 1px solid rgba(201,168,76,0.2);">
+
+ <!-- Card 1 -->
+ <div style="padding: 2.5rem; border-right: 1px solid rgba(201,168,76,0.2); position: relative; transition: background 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background='transparent'">
+ <div style="font-family: 'Playfair Display', serif; font-size: 4rem; color: #c9a84c; line-height: 1; margin-bottom: 1.5rem;">150.000</div>
+ <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--sand); margin-bottom: 0.9rem;">Besucherzahlen</h3>
+ <p style="font-size: 0.88rem; color: rgba(245,240,232,0.5); line-height: 1.75; font-weight: 300;">Ca. 150.000 Besucher pro Jahr, verteilt auf mehrere Standorte und Ausstellungsbereiche. Eine Größenordnung, die ein professionelles, datengestütztes Besuchermanagement nicht nur <em style="color: rgba(201,168,76,0.8); font-style: normal;">rechtfertigt – sondern erfordert.</em></p>
+ <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(201,168,76,0.15); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Mehrere Standorte</span>
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Ganzjährig</span>
+ </div>
+ </div>
+
+ <!-- Card 2 -->
+ <div style="padding: 2.5rem; border-right: 1px solid rgba(201,168,76,0.2); position: relative; transition: background 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background='transparent'">
+ <div style="font-family: 'Playfair Display', serif; font-size: 4rem; color: #c9a84c; line-height: 1; margin-bottom: 1.5rem;">8 + ∞</div>
+ <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--sand); margin-bottom: 0.9rem;">Ausstellungsfrequenz & Verhalten</h3>
+ <p style="font-size: 0.88rem; color: rgba(245,240,232,0.5); line-height: 1.75; font-weight: 300;">Acht laufende Ausstellungen auf 6.000 m², wechselnde Sonderschauen, partizipatives Stadtlabor. Welche Formate, Zielgruppen und Vermittlungsangebote – Inklusion, Mehrsprachigkeit, Interaktivität – <em style="color: rgba(201,168,76,0.8); font-style: normal;">tatsächlich funktionieren,</em> zeigen nur präzise Daten.</p>
+ <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(201,168,76,0.15); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Partizipation</span>
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Diversität</span>
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Inklusion</span>
+ </div>
+ </div>
+
+ <!-- Card 3 -->
+ <div style="padding: 2.5rem; position: relative; transition: background 0.3s;" onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background='transparent'">
+ <div style="font-family: 'Playfair Display', serif; font-size: 4rem; color: #c9a84c; line-height: 1; margin-bottom: 1.5rem;">€ KPI</div>
+ <h3 style="font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--sand); margin-bottom: 0.9rem;">Budget & Drittmittel</h3>
+ <p style="font-size: 0.88rem; color: rgba(245,240,232,0.5); line-height: 1.75; font-weight: 300;">Wachsender Drittmittelanteil bedeutet steigenden Evaluationsdruck. Stiftungen und Sponsoren fordern harte KPIs als Verwendungsnachweis. Besucheranalyse-Daten sind <em style="color: rgba(201,168,76,0.8); font-style: normal;">kein Nice-to-have – sondern strategisches Instrument zur Förderungssicherung.</em></p>
+ <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(201,168,76,0.15); display: flex; gap: 0.5rem; flex-wrap: wrap;">
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Stiftungen</span>
+ <span style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(201,168,76,0.1); color: rgba(201,168,76,0.7); padding: 0.25rem 0.6rem;">Verwendungsnachweis</span>
+ </div>
+ </div>
+
+ </div>
+ </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="reveal">
+ <p class="section-tag">Die Ausgangslage</p>
+ <h2 class="section-title">Was Museen heute <em>meist nicht wissen</em></h2>
+ <p class="section-body">Besucher kommen, erleben Geschichte – und gehen. Was dazwischen passiert, bleibt weitgehend im Dunkeln. Das macht es deutlich schwerer Ausstellungen zu optimieren, Drittmittel zu akquirieren und das Erlebnis kontinuierlich und punktgenau zu verbessern.</p>
+
+ <div class="problem-grid">
+ <div class="problem-card">
+ <span class="problem-number">01</span>
+ <h3 class="problem-title">Bewegung im Ungewissen</h3>
+ <p class="problem-text">Welche Räume werden wie lange besucht? Welche Ausstellungsstücke ziehen Aufmerksamkeit? Welche Wege nehmen Besucher durch das Museumsquartier? Ohne Daten bleibt alles Spekulation.</p>
+ </div>
+ <div class="problem-card">
+ <span class="problem-number">02</span>
+ <h3 class="problem-title">Zielgruppen unklar</h3>
+ <p class="problem-text">Das HMF spricht Familien, Schulklassen, Touristen und Senioren an – doch wie viele kommen wann? Welche Altersgruppe bleibt länger? Demografische Auswertung fehlt.</p>
+ </div>
+ <div class="problem-card">
+ <span class="problem-number">03</span>
+ <h3 class="problem-title">Sponsoren ohne Nachweis</h3>
+ <p class="problem-text">Kulturförderung wird teurer – aber wie belegen Museen den ROI ihrer Partnerschaften? Ohne messbare KPIs sind Sponsoringgespräche ein schwieriges Unterfangen.</p>
+ </div>
+ <div class="problem-card">
+ <span class="problem-number">04</span>
+ <h3 class="problem-title">Sonderschauen im Blindflug</h3>
+ <p class="problem-text">Sonderausstellungen wie im „Jungen Museum" oder im „Haus zur Goldenen Waage" haben keine Echtzeitdaten. Reaktives Management statt proaktiver Steuerung ist die Folge.</p>
+ </div>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION -->
+<div class="solution-bg" id="loesung">
+ <div class="solution-inner">
+ <p class="section-tag" style="color: rgba(201,168,76,0.8)">Die Lösung</p>
+ <h2 class="section-title" style="color: var(--sand)">b.sure macht offline Daten <em style="color: var(--gold)">genauso messbar</em><br>wie online Daten.</h2>
+ <p class="section-body">Alle relevanten Datenpunkte – Bewegungsströme, Verweildauer, Besucher-Profile, Interaktionen – werden gesammelt, in einem zentralen Dashboard verarbeitet und in klare KPIs übersetzt.</p>
+
+ <div class="flow-steps reveal">
+ <div class="flow-step">
+ <div class="flow-step-num">1</div>
+ <h4 class="flow-step-title">Daten erfassen</h4>
+ <p class="flow-step-text">WLAN-Signale, People Counter, Ticketing, Audioguide-Nutzung, Social Media – alles fließt ein.</p>
+ </div>
+ <div class="flow-step">
+ <div class="flow-step-num">2</div>
+ <h4 class="flow-step-title">Zentralisieren</h4>
+ <p class="flow-step-text">Alle Quellen landen im b.sure Data Warehouse – sicher, DSGVO-konform, in Deutschland gehostet.</p>
+ </div>
+ <div class="flow-step">
+ <div class="flow-step-num">3</div>
+ <h4 class="flow-step-title">Analysieren</h4>
+ <p class="flow-step-text">KI-gestützte Auswertung liefert Echtzeit-Insights zu Besucherströmen, Verweildauer und Hotspots.</p>
+ </div>
+ <div class="flow-step">
+ <div class="flow-step-num">4</div>
+ <h4 class="flow-step-title">Entscheiden</h4>
+ <p class="flow-step-text">Dashboard-Zugang für Museumsteam und Sponsoren – mit klaren Empfehlungen für bessere Entscheidungen.</p>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- KPIs -->
+<section class="reveal">
+ <p class="section-tag">Museum-KPIs</p>
+ <h2 class="section-title">Was das HMF vor Ort<br><em>messen kann</em></h2>
+ <p class="section-body">b.sure übersetzt die spezifischen Bedürfnisse eines Stadtmuseums in messbare Kennzahlen – angepasst an die besondere Architektur des Museumsquartiers am Römer.</p>
+
+ <div class="kpi-grid">
+ <div class="kpi-card">
+ <h3 class="kpi-title">Raumnutzung & Heatmaps</h3>
+ <p class="kpi-text">Welche Räume – Saalhof, Neubau, Junges Museum, Porzellanmuseum – werden am meisten frequentiert und zu welchen Zeiten?</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Verweildauer</span>
+ <span class="kpi-tag">Bewegungspfade</span>
+ <span class="kpi-tag">Hotspots</span>
+ </div>
+ </div>
+ <div class="kpi-card">
+ <h3 class="kpi-title">Besucherdemografie</h3>
+ <p class="kpi-text">Kinder, Familien, Schulklassen, Touristen, Senioren – wer kommt wann, wie lange und in welche Bereiche des 6.000 m² großen Hauses?</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Altersgruppen</span>
+ <span class="kpi-tag">Herkunft</span>
+ <span class="kpi-tag">Gruppentyp</span>
+ </div>
+ </div>
+ <div class="kpi-card">
+ <h3 class="kpi-title">Wiederkehrende Besucher</h3>
+ <p class="kpi-text">Wie viele Besucher kommen zurück? Welche Sonderausstellungen erzeugen Loyalität? Worin besteht großes aktuelles Interesse und zieht auch die Nicht-Besuchenden an?</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Rückkehrquote</span>
+ <span class="kpi-tag">Loyalitätsindex</span>
+ </div>
+ </div>
+ <div class="kpi-card">
+ <h3 class="kpi-title">Sonderausstellungs-Performance</h3>
+ <p class="kpi-text">Echtzeit-Monitoring für wechselnde Ausstellungen im City Lab – Besucherfrequenz, Interaktionsrate, Durchschnittliche Aufenthaltsdauer.</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Echtzeit</span>
+ <span class="kpi-tag">Ausstellungsvergleich</span>
+ </div>
+ </div>
+ <div class="kpi-card">
+ <h3 class="kpi-title">Gastronomie & Shop</h3>
+ <p class="kpi-text">Cafés „Café Frankfurt" und „Café Fahrtor", Museumsshop – Kassenintegration zeigt Conversion-Rates und den Einfluss von Ausstellungen auf den Umsatz.</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Conversion</span>
+ <span class="kpi-tag">Durchschnittsumsatz</span>
+ </div>
+ </div>
+ <div class="kpi-card">
+ <h3 class="kpi-title">Digitale Interaktion</h3>
+ <p class="kpi-text">Audioguide-Nutzung, Crazy Machines, Social-Media-Erwähnungen, App-Interaktionen – digitale Touchpoints im physischen Raum messen.</p>
+ <div class="kpi-examples">
+ <span class="kpi-tag">Audioguide-Rate</span>
+ <span class="kpi-tag">Social Reach</span>
+ </div>
+ </div>
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM USE CASES -->
+<section class="reveal">
+ <p class="section-tag">Im Museumsbetrieb</p>
+ <h2 class="section-title">Was Teams konkret <em>anders machen</em></h2>
+ <p class="section-body">Daten entfalten ihren Wert erst, wenn sie in den Arbeitsalltag der Teams einfließen. Für das HMF bedeutet das konkret:</p>
+
+ <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem;">
+
+ <div style="padding: 2rem; border: 1px solid rgba(201,168,76,0.2); background: white;">
+ <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;">Kuratorik</p>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--stone); margin-bottom: 0.75rem;">Was funktioniert – und was nicht?</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">Welche Stationen werden übersprungen, welche erzeugen Stau, welche laden zum Verweilen ein? Mit diesen Daten können Ausstellungsformate noch während der Laufzeit angepasst werden – nicht erst in der Nachbereitung.</p>
+ </div>
+
+ <div style="padding: 2rem; border: 1px solid rgba(201,168,76,0.2); background: white;">
+ <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;">Bildung & Vermittlung</p>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--stone); margin-bottom: 0.75rem;">Erreichen wir, wen wir erreichen wollen?</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">Welche Vermittlungsformate bringen tatsächlich neue Zielgruppen ins Haus? b.sure kann helfen zu überprüfen, ob Angebote für bestimmte Gruppen tatsächlich genutzt werden – und wo Barrieren im Raum oder in der Vermittlung bestehen.</p>
+ </div>
+
+ <div style="padding: 2rem; border: 1px solid rgba(201,168,76,0.2); background: white;">
+ <p style="font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;">Besucherservice</p>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--stone); margin-bottom: 0.75rem;">Wo entstehen Engpässe?</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">Wann und wo braucht es mehr Orientierung, zusätzliche Sitzgelegenheiten oder flexiblen Personaleinsatz? Besucherführung und Servicequalität lassen sich auf Basis echter Bewegungsdaten proaktiv gestalten.</p>
+ </div>
+
+ </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DIFFERENZ -->
+<section class="reveal">
+ <p class="section-tag">Vorher / Nachher</p>
+ <h2 class="section-title">Was sich <em>ändert</em></h2>
+
+ <div class="diff-grid">
+ <div>
+ <p class="diff-col-label bad">Ohne b.sure</p>
+ <div class="diff-item">
+ <div class="diff-dot bad"></div>
+ <p class="diff-text bad">Besucherströme werden aus Ticketverkäufen geschätzt – keine räumliche Auflösung</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot bad"></div>
+ <p class="diff-text bad">Sponsorenberichte basieren auf Schätzungen und Werbekontakten, nicht auf echten Daten</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot bad"></div>
+ <p class="diff-text bad">Sonderausstellungen werden nach Bauchgefühl kuratiert</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot bad"></div>
+ <p class="diff-text bad">Personalplanung erfolgt pauschal, nicht nachfragebasiert</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot bad"></div>
+ <p class="diff-text bad">Keine Vergleichbarkeit zwischen Ausstellungen oder Jahren</p>
+ </div>
+ </div>
+ <div>
+ <p class="diff-col-label good">Mit b.sure</p>
+ <div class="diff-item">
+ <div class="diff-dot good"></div>
+ <p class="diff-text">Echtzeit-Heatmaps zeigen wo sich Besucher aufhalten – Räume, Exponate, Zugänge</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot good"></div>
+ <p class="diff-text">Sponsoren erhalten dezentralen Dashboard-Zugang mit transparenten KPIs und Impact Scores</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot good"></div>
+ <p class="diff-text">Ausstellungsperformance wird datenbasiert bewertet und für Folgeprojekte genutzt</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot good"></div>
+ <p class="diff-text">Personaleinsatz folgt tatsächlichen Besucherströmen – effizienter und serviceorientierter</p>
+ </div>
+ <div class="diff-item">
+ <div class="diff-dot good"></div>
+ <p class="diff-text">Standardisierte KPIs ermöglichen Benchmarking über Ausstellungen und Zeiträume hinweg</p>
+ </div>
+ </div>
+ </div>
+
+ <div class="quote-block reveal">
+ <p class="quote-text">„Wir wollen wissen, wie unsere Marke im echten Leben performt – nicht nur auf dem Papier."</p>
+ <p class="quote-source">Mounir Amraue, Fisherman's Friend — b.sure Referenzkunde</p>
+ </div>
+</section>
+
+<!-- PACKAGES -->
+<div style="background: #f0ece3; padding: 6rem 3rem;" id="pakete">
+ <div style="max-width: 1200px; margin: 0 auto;">
+ <p class="section-tag reveal">Service-Pakete</p>
+ <h2 class="section-title reveal">Das richtige Paket für das HMF</h2>
+ <p class="section-body reveal">b.sure ist skalierbar – vom Einstieg bis zur vollständigen Dateninfrastruktur. Alle Pakete sind an die spezifischen Anforderungen eines Stadtmuseums angepasst.</p>
+
+ <div class="pkg-grid reveal">
+ <div class="pkg-card">
+ <div class="pkg-head">
+ <p class="pkg-badge">Einstieg</p>
+ <h3 class="pkg-name">Museum S</h3>
+ </div>
+ <div class="pkg-body">
+ <div class="pkg-item"><span class="pkg-check"></span> Besucherbefragungen (quantitativ & qualitativ) mit automatisierter Auswertung</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Demografische Auswertung nach Altersgruppen, Herkunft, Gruppentyp</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Social Media Monitoring: Hashtags, Ausstellungserwähnungen, Reichweite</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Post-Event-Bericht nach Sonderausstellungen</div>
+ </div>
+ </div>
+
+ <div class="pkg-card featured">
+ <div class="pkg-head">
+ <p class="pkg-badge">Empfohlen</p>
+ <h3 class="pkg-name">Museum M</h3>
+ </div>
+ <div class="pkg-body">
+ <div class="pkg-item"><span class="pkg-check"></span> Alles aus Museum S</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Echtzeit-Heatmaps für alle Ausstellungsbereiche (Saalhof, Neubau, JM)</div>
+ <div class="pkg-item"><span class="pkg-check"></span> People Counting an allen Zugängen und Raumübergängen</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Sponsor-Dashboard mit dezentralem Zugang</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Verweildauer-Analyse pro Raum und Ausstellungseinheit</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Audioguide- und Crazy Machines-Interaktionsrate</div>
+ </div>
+ </div>
+
+ <div class="pkg-card">
+ <div class="pkg-head">
+ <p class="pkg-badge">Premium</p>
+ <h3 class="pkg-name">Museum L</h3>
+ </div>
+ <div class="pkg-body">
+ <div class="pkg-item"><span class="pkg-check"></span> Alles aus Museum S + M</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Kassenintegration: Café & Shop-Conversion im Verhältnis zu Besucherströmen</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Impact Score für Sponsorenpartnerschaften (ROI-Messung)</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Ticketing-System-Integration</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Beratung, Workshops, Supervision durch b.sure Analytics-Team</div>
+ <div class="pkg-item"><span class="pkg-check"></span> Individuelle Berichts-Templates für Kulturförderer und Fördergeber</div>
+ </div>
+ </div>
+ </div>
+
+
+ </div>
+</div>
+
+<!-- NEXT STEPS -->
+<section class="reveal" style="background: var(--sand);">
+ <p class="section-tag">Nächste Schritte</p>
+ <h2 class="section-title">In <em>drei Schritten</em> zur Messung</h2>
+
+ <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3.5rem;">
+ <div style="padding: 2rem; border-top: 2px solid var(--gold);">
+ <p style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: rgba(201,168,76,0.2); margin-bottom: 0.5rem;">01</p>
+ <h4 style="font-family: 'Playfair Display',serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.75rem;">Discovery Workshop</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">Gemeinsame Analyse der bestehenden Datenpunkte im HMF: Ticketing, Audioguide, Kassen, Zugangssysteme. Definition der prioritären KPIs.</p>
+ </div>
+ <div style="padding: 2rem; border-top: 2px solid var(--gold);">
+ <p style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: rgba(201,168,76,0.2); margin-bottom: 0.5rem;">02</p>
+ <h4 style="font-family: 'Playfair Display',serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.75rem;">Pilotprojekt Sonderausstellung</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">b.sure-Echtzeitmessung während einer Sonderausstellung in ausgewählten Zonen. Proof of Concept mit konkreten Zahlen für die Geschäftsführung, das Kuratorenteam und erste Reportings für die Unterstützer.</p>
+ </div>
+ <div style="padding: 2rem; border-top: 2px solid var(--gold);">
+ <p style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: rgba(201,168,76,0.2); margin-bottom: 0.5rem;">03</p>
+ <h4 style="font-family: 'Playfair Display',serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.75rem;">Rollout Museumsquartier</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.7; font-weight: 300;">Ausweitung auf alle Bereiche: Saalhof, Neubauten, Junges Museum, Haus zur Goldenen Waage. Integration in bestehende Fördergeber-Kommunikation.</p>
+ </div>
+ </div>
+
+ <!-- Drei Info-Blöcke -->
+ <div style="margin-top: 3rem; background: transparent;">
+ <div style="border: 1px solid rgba(201,168,76,0.2); background: #ffffff; padding: 2rem 2.5rem;">
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.4rem;">Keine Technik-Offensive – sondern eine Fragelogik</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.6; font-weight: 300;">b.sure baut auf vorhandenen Infrastrukturen auf – Ticketing, Besucherzählung, digitale Angebote – und ergänzt diese bei Bedarf um Sensorik. Das System kommt nicht mit einem Technikpark, sondern schmiegt sich an die vorhandene Infrastruktur des HMF an.</p>
+ </div>
+ <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+ <div style="border: 1px solid rgba(201,168,76,0.2); background: #ffffff; padding: 2rem 2.5rem;">
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.4rem;">Verantwortungsvolle Datenpraxis</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.6; font-weight: 300;">Die Datenerhebung orientiert sich an den Grundsätzen des HMF zu Inklusion, Barrierefreiheit und Antidiskriminierung. b.sure wird so implementiert, dass Besucher*innen transparent informiert sind. Zweckbindung an Evaluation – nicht an Marketing-Tracking.</p>
+ </div>
+ <div style="border: 1px solid rgba(201,168,76,0.2); background: #ffffff; padding: 2rem 2.5rem;">
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--stone); margin-bottom: 0.4rem;">Diversität messbar machen</h4>
+ <p style="font-size: 0.88rem; color: #5a5450; line-height: 1.6; font-weight: 300;">b.sure kann helfen zu überprüfen, ob Angebote, die sich explizit an bestimmte Gruppen richten, tatsächlich genutzt werden – und wo Barrieren im Raum oder in der Vermittlung bestehen. Das knüpft unmittelbar an das Stadtlabor-Leitbild des HMF an.</p>
+ </div>
+ </div>
+ </div>
+
+</section>
+
+<!-- VISION MÖLDERS -->
+<div style="background: #f0ece3; padding: 6rem 3rem; margin: 0;">
+ <div style="max-width: 1200px; margin: 0 auto;">
+
+ <p class="section-tag reveal">Digitale Transformation</p>
+ <h2 class="section-title reveal">Das HMF als datenbasierter Vorreiter<br><em>in der deutschen Museumslandschaft</em></h2>
+
+ <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start;">
+
+ <div class="reveal">
+ <p style="font-size: 1.05rem; line-height: 1.85; color: #4a4440; font-weight: 300; margin-bottom: 1.5rem;">
+ Dr. Doreen Mölders hat die Digitalisierung des HMF zur strategischen Priorität erklärt – mit einem klaren Blick auf das, was kommt: <strong style="color: var(--stone); font-weight: 500;">Künstliche Intelligenz wird die Art verändern, wie Menschen Wissen erwerben und verarbeiten.</strong> Wer dafür nicht die richtige Datenbasis hat, bleibt außen vor.
+ </p>
+ <p style="font-size: 1.05rem; line-height: 1.85; color: #4a4440; font-weight: 300; margin-bottom: 1.5rem;">
+ b.sure liefert genau das: eine saubere, strukturierte Datenlage über das Besucherverhalten im physischen Raum – <strong style="color: var(--stone); font-weight: 500;">das fehlende Gegenstück zur Digitalisierung der Sammlung.</strong> Denn eine Open-Data-Strategie braucht nicht nur digitalisierte Objekte, sondern auch digitalisiertes Wissen darüber, wer mit ihnen interagiert, wie, wann und wie lange.
+ </p>
+ <p style="font-size: 1.05rem; line-height: 1.85; color: #4a4440; font-weight: 300;">
+ So wird das HMF nicht nur ein Museum, das seine Sammlung online stellt – sondern eines, das als <strong style="color: var(--stone); font-weight: 500;">Modell für datenbasierte Museumsarbeit in Deutschland</strong> Maßstäbe setzt.
+ </p>
+ </div>
+
+ <div class="reveal">
+ <!-- Vision pillars -->
+ <div style="display: flex; flex-direction: column; gap: 0;">
+
+ <div style="padding: 1.5rem; border: 1px solid rgba(201,168,76,0.25); border-bottom: none; display: flex; gap: 1.25rem; align-items: flex-start; transition: background 0.2s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='transparent'">
+ <div>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--stone); margin-bottom: 0.35rem;">KI-Readiness durch Besucherdaten</h4>
+ <p style="font-size: 0.85rem; color: #6a6460; line-height: 1.65; font-weight: 300;">Strukturierte Verhaltensdaten sind die Grundlage für zukünftige KI-Anwendungen im Museum – von personalisierten Touren bis zu predictive Curation.</p>
+ </div>
+ </div>
+
+ <div style="padding: 1.5rem; border: 1px solid rgba(201,168,76,0.25); border-bottom: none; display: flex; gap: 1.25rem; align-items: flex-start; transition: background 0.2s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='transparent'">
+ <div>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--stone); margin-bottom: 0.35rem;">Open Data – auch im Besucherraum</h4>
+ <p style="font-size: 0.85rem; color: #6a6460; line-height: 1.65; font-weight: 300;">Der Open-Data-Anspruch gilt nicht nur für die Sammlung. Aggregierte Besuchsdaten können transparent geteilt, für Forschung genutzt und als Argument in der Kulturpolitik eingesetzt werden.</p>
+ </div>
+ </div>
+
+ <div style="padding: 1.5rem; border: 1px solid rgba(201,168,76,0.25); border-bottom: none; display: flex; gap: 1.25rem; align-items: flex-start; transition: background 0.2s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='transparent'">
+ <div>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--stone); margin-bottom: 0.35rem;">Nachhaltigkeit durch Effizienz</h4>
+ <p style="font-size: 0.85rem; color: #6a6460; line-height: 1.65; font-weight: 300;">Wer weiß, wann und wo Besucher sind, kann Energie, Personal und Ressourcen gezielter einsetzen. Datenbasiertes Management ist auch ökologisch nachhaltiges Management.</p>
+ </div>
+ </div>
+
+ <div style="padding: 1.5rem; border: 1px solid rgba(201,168,76,0.25); display: flex; gap: 1.25rem; align-items: flex-start; transition: background 0.2s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='transparent'">
+ <div>
+ <h4 style="font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--stone); margin-bottom: 0.35rem;">Vorbild für die Branche</h4>
+ <p style="font-size: 0.85rem; color: #6a6460; line-height: 1.65; font-weight: 300;">Das HMF ist laut Frau Dr. Mölders bereits heute ein Vorbild für viele Kulturhäuser. Mit b.sure-Analytics wird es das auch in der datenbasierten Museumsarbeit.</p>
+ </div>
+ </div>
+
+ </div>
+ </div>
+ </div>
+
+ <!-- Zitat-Block Mölders -->
+ <div class="quote-block reveal" style="margin-top: 3.5rem;">
+ <p class="quote-text">„Die Sammlung online zu stellen ist ein dringendes Handlungsfeld, da sich mit Künstlicher Intelligenz in Zukunft die Form des Wissenserwerbs und der Wissensverarbeitung verändern wird."</p>
+ <p class="quote-source">Dr. Doreen Mölders, Direktorin Historisches Museum Frankfurt · Januar 2025</p>
+ </div>
+
+ </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+ <p style="font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(201,168,76,0.6); margin-bottom: 1.5rem; position: relative;">Den nächsten Schritt gehen</p>
+ <h2 class="cta-title">Das HMF als<br><em>digitaler Leuchtturm.</em></h2>
+ <p class="cta-text">Frau Dr. Mölders will das Historische Museum Frankfurt als Modell für die Museumsarbeit der Zukunft positionieren. b.sure liefert die Datenbasis dafür – vom ersten Piloten bis zum vollständigen Besuchs-Ökosystem.</p>
+ <div class="cta-actions">
+ <a href="https://bsure-analytics.de" target="_blank" class="btn-primary" style="letter-spacing: 0.08em; padding: 1rem 2.8rem;">bsure-analytics.de</a>
+ </div>
+</div>
+
+<footer>
+ <div class="footer-logo">b.sure × HMF</div>
+ <p class="footer-text">Konzeptpapier erstellt Juni 2026 · bsure-analytics.de</p>
+</footer>
+
+<script>
+ const observer = new IntersectionObserver((entries) => {
+ entries.forEach((entry, i) => {
+ if (entry.isIntersecting) {
+ setTimeout(() => entry.target.classList.add('visible'), i * 80);
+ }
+ });
+ }, { threshold: 0.12 });
+
+ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
